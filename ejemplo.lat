@@ -1,0 +1,14 @@
+incluir("libzytra")
+
+funcion inicio(req)
+  retorno "<h1>Hola desde un handler Zytra</h1>"
+fin
+
+funcion salud(req)
+  retorno zytra.ok({ok: verdadero})
+fin
+
+zytra.limpiar()
+zytra.ruta("GET", "/", inicio)
+zytra.ruta("GET", "/salud", salud)
+zytra.escuchar("8081")
